@@ -36,10 +36,27 @@ footer{font-size:12px;opacity:.6;margin-top:30px}
 <ul><li>1000 seviye</li><li>20 okyanus dünyası</li><li>İnternetsiz oyna</li></ul>
 <a class="btn" id="indir" href="https://play.google.com/store/apps/details?id=com.maggit.okyanusincileri&referrer=utm_source%3Dmeta%26utm_medium%3Dlanding%26utm_campaign%3Dokyanus_aralik">Google Play'den Ücretsiz İndir</a>
 <p class="bilgi" id="bilgi">Google Play'e yönlendiriliyorsun…</p>
+<p class="bilgi"><a id="yedek" href="#" style="color:#fff">Google Play açılmadıysa buraya dokun</a></p>
 <footer>© M.A.G.G.I.T</footer>
 </main>
 <script>
-setTimeout(function(){location.href=document.getElementById('indir').href;},2000);
+(function(){
+  var pkg="com.maggit.okyanusincileri", oyun="okyanus";
+  var q=new URLSearchParams(location.search);
+  var kaynak=(q.get("k")||"meta").replace(/[^a-z0-9_]/gi,"").slice(0,30)||"meta";
+  var ortam=kaynak==="meta"?"landing":"bio";
+  var ref=encodeURIComponent("utm_source="+kaynak+"&utm_medium="+ortam+"&utm_campaign="+oyun+"_aralik");
+  var web="https://play.google.com/store/apps/details?id="+pkg+"&referrer="+ref;
+  var ua=navigator.userAgent||"";
+  var android=/Android/i.test(ua);
+  var hedef=android
+    ? "intent://details?id="+pkg+"&referrer="+ref+"#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url="+encodeURIComponent(web)+";end"
+    : web;
+  var btn=document.getElementById("indir");
+  btn.href=hedef;
+  document.getElementById("yedek").href=android?("market://details?id="+pkg+"&referrer="+ref):web;
+  setTimeout(function(){location.href=hedef;},1500);
+})();
 </script>
 </body>
 </html>
